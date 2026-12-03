@@ -49,7 +49,9 @@ input:focus{outline:2px solid var(--ac);border-color:transparent}
 .p.kc{border-left:5px solid var(--cc)}
 .cat{display:inline-block;font-size:11px;font-weight:700;color:var(--cct,var(--cc));background:var(--ph);background:color-mix(in srgb,var(--cc) 16%,transparent);border-radius:6px;padding:1px 6px;margin-right:6px}
 .lgk{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.lgk[hidden]{display:none}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mu);background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:4px 10px}.chip i{width:10px;height:10px;border-radius:50%;background:var(--cc)}.chip b{color:var(--tx)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mu);background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:4px 10px}.chip{font-family:inherit;appearance:none;cursor:pointer}.chip:active{transform:scale(.97)}.chip:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.p{scroll-margin-top:84px}.p.flash{animation:fl 1.6s ease-out}@keyframes fl{0%,55%{box-shadow:0 0 0 3px var(--cc,var(--ac))}100%{box-shadow:0 0 0 0 transparent}}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--cc)}.chip b{color:var(--tx)}
 .mrow{display:flex;align-items:center;gap:10px;margin-bottom:10px;color:var(--mu);font-size:14px}.mrow select{flex:1;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
 .dl{font-size:13px;font-weight:700;white-space:nowrap;padding:3px 9px;border-radius:999px}.dl.u,.dl.n{color:var(--ac);background:var(--acs)}.dl.dn{color:#e5484d;background:rgba(229,72,77,.16)}.dl.z{color:var(--mu);background:var(--ph);font-weight:600}.pu{color:var(--ac);font-weight:700}.pdn{color:#e5484d;font-weight:700}
 .hs{margin-top:10px;padding-top:10px;border-top:2px solid var(--bd)}.hm{font-weight:700;font-size:12px;color:var(--mu);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}.hm i{font-style:normal;font-weight:400;text-transform:none;letter-spacing:0}
@@ -110,7 +112,7 @@ const trophy=r=>{const c=TC[r];return '<svg viewBox="0 0 24 24" role="img" aria-
 const CATS={H:[[50,'P500','k500'],[150,'P250','k250'],[200,'P100','k100'],[300,'P50','k50'],[1e9,'P25','k25']],
 F:[[15,'P500','k500'],[75,'P250','k250'],[100,'P100','k100'],[150,'P50','k50'],[1e9,'P25','k25']]};
 const cat=r=>CATS[g].find(c=>r<=c[0]);
-const lgk=G=>CATS[G].map((c,i)=>{const a=i?CATS[G][i-1][0]+1:1;return '<span class="chip '+c[2]+'"><i></i><b>'+c[1]+'</b> '+(c[0]>1e8?a+' et +':a===c[0]?a:a+' à '+c[0])+'</span>'}).join('');
+const lgk=G=>CATS[G].map((c,i)=>{const a=i?CATS[G][i-1][0]+1:1;return '<button type="button" class="chip '+c[2]+'" data-k="'+c[2]+'" title="Aller au premier joueur '+c[1]+'"><i></i><b>'+c[1]+'</b> '+(c[0]>1e8?a+' et +':a===c[0]?a:a+' à '+c[0])+'</button>'}).join('');
 const fmt=d=>{const[y,m,j]=d.split('-');return j+'/'+m+'/'+y};
 function prep(){for(const sn of Object.values(SNAPS))for(const k of['H','F']){const L=sn[k].p;let rk=0;L.forEach((p,i)=>{if(i===0||p.p!==L[i-1].p)rk=i+1;p.rk=p.c||rk;p.k=norm(p.n);
 const T=sn[k].t,top=[...p.r].filter(x=>!T[x[0]].x).sort((a,b)=>b[1]-a[1]).slice(0,sn[k].m||8).map(x=>x[0]);p.top=new Set(top)});sn[k].ix={};sn[k].ix2={};L.forEach(p=>{sn[k].ix[n1(p.n)]=p;const z=n2(p.n);sn[k].ix2[z]=sn[k].ix2[z]===undefined?p:null})}}
@@ -129,6 +131,10 @@ return '<div class="r '+(c?'yes':'no')+'"><div class="tn">'+T.n.replace(/&/g,'&a
 return '<div class="p'+(o?' open':'')+(c?' kc '+c[2]:'')+'"><div class="hw"><button class="h" data-n="'+p.n.replace(/"/g,'&quot;')+'">'+(p.rk<=3?'<span class="rk tr">'+trophy(p.rk)+'</span>':'<span class="rk">'+p.rk+'</span>')+'<span class="nm">'+p.n.replace(/&/g,'&amp;')+'<small>'+(c?'<span class="cat">'+c[1]+'</span>':'')+p.r.length+' tournoi'+(p.r.length>1?'s':'')+'</small></span>'+dl(p)+'<span class="pt">'+p.p+'<small>'+pd(p)+'</small></span></button><button class="fv'+(fv?' on':'')+'" data-f="'+fk(p).replace(/"/g,'&quot;')+'" aria-pressed="'+fv+'" aria-label="'+(fv?'Retirer des favoris':'Ajouter aux favoris')+'">'+(fv?'★':'☆')+'</button></div>'+det+'</div>'}).join('')}
 $('list').addEventListener('click',e=>{const f=e.target.closest('.fv');if(f){const k=f.dataset.f;FAV.has(k)?FAV.delete(k):FAV.add(k);saveFav();render();return}
 const b=e.target.closest('.h');if(!b)return;const k=g+b.dataset.n;open=open===k?null:k;render()});
+$('lgk').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;
+if($('q').value||favOnly||open){$('q').value='';favOnly=false;open=null;render()}
+const el=$('list').querySelector('.p.'+k);if(!el)return;
+el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')});
 $('fb').onclick=()=>{favOnly=!favOnly;open=null;render()};
 $('q').addEventListener('input',()=>{open=null;render()});
 function sw(x){g=x;open=null;$('bH').classList.toggle('on',x==='H');$('bF').classList.toggle('on',x==='F');render()}
